@@ -1,0 +1,36 @@
+install skyllh to run the trials
+
+pip install git+https://github.com/icecube/skyllh.git@CutoffPL_fix
+(The branch is under a Pull Request Now)
+
+Public data is available here: https://icecube.wisc.edu/data-releases/2021/01/all-sky-point-source-icecube-data-years-2008-2018/
+
+If you adjust the base_path to a local directory you can either put the files
+in that folder or the script should attempt to download and use them
+
+Run Trials using SNR_Example.py, with keyword arguments for the source:
+Right Ascension: ra in degrees
+Declination: dec in degrees
+Power Law index: gamma
+Cutoff energy: cutoff in TeV
+
+**Run in interactive mode if you want the progress bars to show**
+
+Significance to calculate: nsigma
+
+the nsigma argument will default to 0 which will calculate the significance or
+the flux needed for 90% of signal trials to be above the median of the
+background TS distribution
+
+For any other value nsigma will calculate the discovery or evidence potential
+as defined by the flux need for 50% of signal trials to be above the TS
+required for a N-sigma claim.  For example setting this to 3 will produce the
+flux required for 3sigma evidence
+
+This script uses the method to generate the trials and do the fitting in one
+step.  The accuracy of this can be edited by playing with the eps_p parameter.
+
+It will ocassionally be necessary to adjust the mu_range to search in,
+especially if calculating discovery potentials at high sigmas.
+
+
